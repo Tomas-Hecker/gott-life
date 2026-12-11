@@ -595,3 +595,4 @@ main.herz-text.mit-leiste{--leiste-akzent:var(--rot);--leiste-hell:var(--rosehel
 .gd-links a{pointer-events:auto;cursor:pointer}
 .gd-links rect{fill:transparent}
 .gd-links a:hover rect,.gd-links a:focus-visible rect{fill:rgba(227,174,72,.28)}
+.text-inhalt .gedanke{color:#2F7A4F;font-style:italic}
