@@ -582,3 +582,16 @@ main.herz-text.mit-leiste{--leiste-akzent:var(--rot);--leiste-hell:var(--rosehel
 }
 @media print{.leiste{display:none}}
 .leiste .ln:empty{display:none}
+
+/* Grenzenlos denken: Broschüre Seite für Seite */
+.gd-wrap{max-width:60rem}
+.gd-seite{margin-top:2.6rem;scroll-margin-top:1rem}
+.gd-seite h2{font:500 1.05rem/1.35 var(--sans);color:var(--tinte);margin:0 0 .7rem;display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
+.gd-snr{font:600 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--hoffnung,#1E4634)}
+.gd-blatt{position:relative;margin:0;background:#fff;border:1px solid var(--linie);box-shadow:0 6px 24px rgba(43,42,36,.09);line-height:0}
+.gd-blatt img{display:block;width:100%;height:auto}
+.gd-zoom{position:absolute;inset:0;z-index:1}
+.gd-links{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.gd-links a{pointer-events:auto;cursor:pointer}
+.gd-links rect{fill:transparent}
+.gd-links a:hover rect,.gd-links a:focus-visible rect{fill:rgba(227,174,72,.28)}
