@@ -596,3 +596,9 @@ main.herz-text.mit-leiste{--leiste-akzent:var(--rot);--leiste-hell:var(--rosehel
 .gd-links rect{fill:transparent}
 .gd-links a:hover rect,.gd-links a:focus-visible rect{fill:rgba(227,174,72,.28)}
 .text-inhalt .gedanke{color:#2F7A4F;font-style:italic}
+@media (min-width:720px) and (min-aspect-ratio:23/20){
+  .r-doppel .r-track > .r-sheet.r-two{flex-basis:100%;padding-inline:14px}
+  .r-doppel .r-track > .r-sheet.r-two .r-pg{object-position:center}
+  .r-doppel .r-track > .r-sheet.r-two .r-pgwrap:first-child .r-pg{object-position:right center}
+  .r-doppel .r-track > .r-sheet.r-two .r-pgwrap:nth-child(2) .r-pg{object-position:left center}
+}
