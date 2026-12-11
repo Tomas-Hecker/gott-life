@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egoismus oder Nächstenliebe? Simulation · Grenzenlos denken · Tomas Hecker</title>
+<meta name="description" content="Interaktive Simulation: Welche Denkart lohnt sich über 10, 80 oder 1000 Jahre? Ein Dorf von 100 Menschen, mit Ruf, Vertrauen, Kindern und Enkeln.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.gott.life/grenzenlos-denken/simulation.html">
+<link rel="stylesheet" href="schriften/schriften.css">
+<base target="_top">
+<style>
+/* VOICE: ruhig, nachdenklich, ein Werkzeug zum Ausprobieren statt einer Predigt
+   IDEA: ein Lebens- und Generationenlineal: Horizont wählen, Wirkung über die Zeit ablesen
+   PICTURE: das große Zeitverlaufs-Diagramm mit vier Denkarten, daneben die Rangliste
+   COLOUR and TYPE: weißer Grund, Tinte, je Denkart eine feste Farbe; Archivo für Titel, Source Sans 3 für Text
+   LAYOUT: oben Ergebnis und Diagramm, darunter Regler in Gruppen, unten Erklärung und Quellen */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14161b);--card:light-dark(#fff,#1c1f26);--ink:light-dark(#1b1d22,#eceae4);--mut:light-dark(#5d6068,#a3a6ad);--line:light-dark(#e3e0d8,#30343d);--acc:light-dark(#c2621a,#f0a050);
+--c0:light-dark(#b23a48,#ef7d8b);--c1:light-dark(#6b5b95,#a99ad6);--c2:light-dark(#d07a12,#f2a94a);--c3:light-dark(#2a7f62,#5cc49e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:18px}
+p{max-width:70ch}.mut{color:var(--mut)}.small{font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tabs,.hz{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.rank{display:grid;gap:12px}.row .lab{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.row .lab span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;border-radius:6px}
+.sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:13px;color:var(--mut);margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:8px}.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ctl{margin:0 0 16px}.ctl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-weight:500}.ctl label span{flex:1 1 12em}.ctl label output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--acc);font-weight:600}
+.ctl small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:6px 0 0}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
+.verdict{font-family:Archivo,system-ui,sans-serif;font-size:clamp(20px,2.2vw,26px);line-height:1.25;margin:0 0 14px}
+details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.alt{background:light-dark(#f3f0e8,#191c22)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+a{color:var(--acc)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}.res h3{font-size:19px}
+.simple{margin-top:18px;padding:22px}.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.qs h3{margin-bottom:8px}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;margin-top:18px;align-items:center}
+.big{font-family:Archivo,system-ui,sans-serif;font-size:clamp(22px,2.4vw,30px);line-height:1.12;margin:0 0 10px;text-wrap:balance}.big em{font-style:normal;color:var(--c2)}
+details.adv{padding-top:0}details.adv>summary{max-width:1240px;margin:0 auto;font-family:Archivo,system-ui,sans-serif;font-size:20px}
+@media(max-width:900px){.top,.qs,.ans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sub{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band"><div class="wrap">
+<h1>Egoismus oder Nächstenliebe: Was lohnt sich auf lange Sicht?</h1>
+<p class="mut">Drei Fragen, eine Antwort. Die Rechnung spielt ein Dorf von 100 Menschen viele Male durch, mit Begegnungen, Ruf, Vertrauen, Kindern und Enkeln.</p>
+<div class="simple card">
+ <div class="qs">
+  <div><h3>Wie weit denkst du?</h3><div class="tabs" id="sq1" role="group" aria-label="Zeithorizont"></div></div>
+  <div><h3>Wo lebst du?</h3><div class="tabs" id="sq2" role="group" aria-label="Umfeld"></div></div>
+  <div><h3>Was ist dir wichtig?</h3><div class="tabs" id="sq3" role="group" aria-label="Was zählt"></div></div>
+ </div>
+ <div class="ans">
+  <div><p class="big" id="sBig">…</p><p id="sTxt" class="mut"></p><div class="prog"><i id="sProg"></i></div>
+   <div class="legend"><span><b style="background:var(--c2)"></b>Nächstenliebe mit Augenmaß</span><span><b style="background:var(--c0)"></b>Egoismus</span></div></div>
+  <div class="fig" style="min-height:300px"><svg id="sSvg" role="img" aria-label="Zeitverlauf Egoismus und Nächstenliebe"></svg></div>
+ </div>
+</div>
+</div></header>
+<details class="adv band" id="adv"><summary><span>Für Fortgeschrittene: alle vier Denkarten und alle Regler</span></summary><div class="wrap">
+<div class="hz" id="hz" role="group" aria-label="Zeithorizont"></div>
+<div class="tabs" id="mode" role="group" aria-label="Wer denkt so"></div>
+</div>
+<section class="band" style="padding-top:0"><div class="wrap top">
+ <div class="card">
+  <div class="tabs" id="tabs" role="group" aria-label="Diagramm"></div>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Zeitverlauf der vier Denkarten"></svg></div>
+  <div class="legend" id="legend"></div>
+  <div class="tabs" id="scale" role="group" aria-label="Werteachse" style="margin:10px 0 0"></div><div class="tabs" id="scalex" role="group" aria-label="Zeitachse"></div>
+  <p class="small mut" id="figNote" style="margin:8px 0 0"></p>
+ </div>
+ <div class="card">
+  <p class="verdict" id="verdict">Die Rechnung läuft …</p>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="rank" id="rank" style="margin-top:14px"></div>
+  <p class="small mut" id="rankNote"></p>
+ </div>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>Deine Vorlieben und dein Umfeld</h2>
+<p class="mut small">Jede Änderung rechnet neu. Voreinstellungen für typische Lebenslagen:</p>
+<div class="tabs" id="presets" role="group" aria-label="Voreinstellungen"></div>
+<div class="grid" id="ctls"></div>
+<details><summary>Feinheiten des Modells</summary><div class="grid" id="ctls2"></div></details>
+<p><button class="go" id="reset">Alles auf Anfang</button></p>
+</div></section>
+</details>
+<section class="band"><div class="wrap">
+<h2>Die drei wichtigsten Ergebnisse</h2>
+<p class="mut small">Feste Beispielrechnungen mit den Grundeinstellungen, ein Punkt entspricht etwa einer Stunde Hilfe.</p>
+<div class="res">
+ <div class="card"><h3>Auch in der anonymen Großstadt zieht Nächstenliebe nach gut 7 Jahren am Egoismus vorbei</h3>
+  <p class="small mut">Dein eigener Vorteil, aufsummiert. Egoismus nimmt anfangs mehr mit. Mit der Zeit tragen Ruf, Vertrauen und freie Denkkraft, und nach 80 Jahren hat die Nächstenliebe mehr als doppelt so viel (etwa 800 gegenüber 340 Stunden).</p>
+  <div class="fig" style="min-height:260px"><svg id="r1" role="img" aria-label="Eigener Vorteil in der anonymen Großstadt"></svg></div>
+  <div class="legend"><span><b style="background:var(--c2)"></b>Nächstenliebe mit Augenmaß</span><span><b style="background:var(--c0)"></b>Kurzsichtiger Egoismus</span></div></div>
+ <div class="card"><h3>Wenn alle so denken: Egoismus führt ins Minus, Nächstenliebe zu Wohlstand</h3>
+  <p class="small mut">Wohlstand pro Person und Jahr in einem Dorf, in dem alle dieselbe Denkart haben. Unter lauter kurzsichtigen Egoisten schaden sich alle mehr, als sie gewinnen.</p>
+  <div class="fig" style="min-height:260px"><svg id="r2" role="img" aria-label="Wohlstand pro Kopf, wenn alle gleich denken"></svg></div>
+  <div class="legend"><span><b style="background:var(--c3)"></b>Gutgläubige Hilfe</span><span><b style="background:var(--c2)"></b>Nächstenliebe mit Augenmaß</span><span><b style="background:var(--c1)"></b>Berechnender Egoismus</span><span><b style="background:var(--c0)"></b>Kurzsichtiger Egoismus</span></div></div>
+ <div class="card"><h3>Hilfsbereitschaft setzt sich durch, wo man sich wiederbegegnet</h3>
+  <p class="small mut">Anteil hilfsbereiter Menschen über 1000 Jahre. Selbst wo anfangs nur jeder Zehnte hilfsbereit ist, werden es fast neun von zehn. Bleiben die Begegnungen zugleich anonym, kommt sie kaum voran: Dort liegt die Aufgabe.</p>
+  <div class="fig" style="min-height:260px"><svg id="r3" role="img" aria-label="Anteil Hilfsbereiter über 1000 Jahre"></svg></div>
+  <div class="legend"><span><b style="background:var(--c2)"></b>Grundeinstellung, anfangs 40 %</span><span><b style="background:var(--c3)"></b>Raues Umfeld, anfangs 10 %</span><span><b style="background:var(--c0)"></b>Rau und anonym, anfangs 10 %</span></div></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Die vier Denkarten</h2>
+<table class="stack"><thead><tr><th>Denkart</th><th>So entscheidet sie</th><th>Denkaufwand</th></tr></thead><tbody id="kinds"></tbody></table>
+<h2 style="margin-top:36px">So rechnet das Modell, in Worten</h2>
+<p><b>Eine gute Tat</b> kostet den Helfer etwas (1 Punkt) und bringt dem anderen mehr (Regler „Nutzen einer guten Tat“, voreingestellt 3 Punkte). Beispiel: Du hilfst dem Nachbarn eine Stunde beim Umzug, er spart drei Stunden.</p>
+<p><b>Einheit „Punkte“:</b> Ein Punkt ist der Aufwand einer guten Tat, etwa eine Stunde Hilfe. Punkte sind also Zeit und Wohlergehen, keine Euro. Wer in Geld denken möchte, setzt für einen Punkt den Wert einer eigenen Arbeitsstunde ein. Das Modell vergleicht Denkarten miteinander, darum kommt es auf das Verhältnis der Zahlen an, weniger auf ihre Höhe.</p>
+<p><b>Ausnutzen und Schaden:</b> Manche Begegnung bietet die Gelegenheit, sich auf Kosten des anderen einen Vorteil zu nehmen, etwa eine Stunde für sich zu sparen, während der andere drei Stunden verliert. Der eigene Gewinn und der Schaden beim anderen werden beide verbucht. Wer dabei gesehen wird, verliert seinen guten Ruf. Alle drei Größen stellst du unter „Deine Vorlieben und dein Umfeld“ ein.</p>
+<p><b>Ruf:</b> Andere sehen manchmal, was du tust. Wer hilft, bekommt einen guten Ruf. Wer jemandem mit gutem Ruf die Hilfe verweigert, bekommt einen schlechten. Die hilfsbereiten Menschen helfen vor allem denen mit gutem Ruf (Nowak und Sigmund 1998).</p>
+<p><b>Vertrauen wächst:</b> Mit Menschen aus deinem festen Kreis wächst bei jeder Hilfe das Vertrauen, und damit der Wert gemeinsamer Vorhaben, bis zum Doppelten. Ein Wortbruch setzt es auf null zurück.</p>
+<p><b>Begrenzte Denkkapazität:</b> Jeder Mensch hat pro Jahr nur eine bestimmte Menge Denkkraft (Herbert Simon nennt das begrenzte Rationalität). Der berechnende Egoist verbraucht für jede Entscheidung eine volle Einheit, weil er jedes Mal Vor- und Nachteile abwägt. Reicht die Kraft für eine Entscheidung nicht mehr, greift er nach seiner Grundregel und hilft nicht. Die Nächstenliebe kommt mit einer einfachen Regel aus und braucht ein Fünftel davon.</p>
+<p><b>Frei gewordene Denkkraft wird zu Mehrwert:</b> Was übrig bleibt, fließt in eigene Vorhaben: neue Ideen, bessere Arbeit für Kunden, Projekte für die Allgemeinheit. Wer einen guten Ruf hat, findet dafür Abnehmer und Nachfrage (voller Ertrag). Mit schlechtem Ruf bleibt nur ein Teil (Regler „Ertrag bei schlechtem Ruf“). Wer beim Arbeiten an den Mehrwert für andere denkt, erzeugt außerdem einen Nutzen, der bei allen ankommt.</p>
+<p><b>Kinder und Enkel:</b> Wer erfolgreich lebt, hat im Modell etwas mehr Nachkommen. Das passt zu einer großen Auswertung, nach der selbstlose Menschen mehr Kinder haben als selbstsüchtige (Eriksson und andere 2018). Kinder übernehmen meist die Denkart eines Elternteils und den guten Namen der Familie. Weil jedes Kind zwei Eltern hat, wächst der Kreis deiner Nachkommen von Generation zu Generation. Nach einigen Jahrhunderten gehört fast jeder dazu: Dann sind „meine Nachkommen“ und „alle Menschen“ dieselbe Gruppe (Rohde, Olson und Chang 2004).</p>
+<p><b>Kein Abzinsen von Glück:</b> Ein Punkt in 500 Jahren zählt so viel wie heute. Abgezogen wird nur das kleine Risiko, dass es die Menschheit dann nicht mehr gibt, 0,1 Prozent pro Jahr wie im Stern-Bericht (Regler in den Feinheiten).</p>
+<p><b>Die Gesamtwertung</b> gewichtet drei Ergebnisse nach deinen Vorlieben: deinen eigenen Vorteil, den deiner Nachkommen und den Wohlstand aller. Für den Wohlstand aller rechnet das Modell stets ein Dorf, in dem alle Menschen dieselbe Denkart haben, so wie Kant fragt: Was wäre, wenn alle so handelten? Für den eigenen Vorteil und den der Nachkommen wählst du oben, ob nur du so denkst oder alle. Jedes Ergebnis wird so umgerechnet, dass die beste Denkart 100 erhält.</p>
+<h2 style="margin-top:36px">Was das Modell zeigt und wo seine Grenzen liegen</h2>
+<p>Es ist ein Gedankenexperiment mit Zahlen, eine Landkarte und keine Vorhersage für ein einzelnes Leben. Es zeigt, <i>unter welchen Bedingungen</i> sich welche Denkart lohnt. Die Größen sind vereinfacht und frei wählbar, die Richtung der Ergebnisse deckt sich mit der Forschung: Je öfter man sich wiederbegegnet und je sichtbarer das eigene Handeln ist, desto mehr lohnt sich Hilfsbereitschaft (Axelrod 1984; Nowak 2006). In sehr anonymen Umgebungen und über kurze Zeit kann reiner Egoismus vorne liegen, probiere die Voreinstellung „Anonyme Großstadt“ mit 10 Jahren. Mit wachsendem Horizont holt die Nächstenliebe auf und zieht vorbei.</p>
+<p>Langfristige Beobachtungen passen dazu: In der Harvard-Studie über Erwachsenenentwicklung, die Menschen seit 1938 begleitet, sagen gute Beziehungen Gesundheit und Zufriedenheit im Alter besser voraus als Geld oder Ruhm.</p>
+<h2 style="margin-top:36px">Wann setzt sich Nächstenliebe durch?</h2>
+<p>Kurz gesagt: Nächstenliebe mit Augenmaß setzt sich langfristig durch und macht die Welt besser, wo Menschen sich wiederbegegnen, gute Taten sichtbar werden und mehr nützen, als sie kosten. Im Einzelnen braucht es fünf Bedingungen:</p>
+<ol>
+<li><b>Man begegnet sich wieder.</b> Die Chance auf ein Wiedersehen muss größer sein als das Verhältnis von Kosten zu Nutzen. Kostet eine Hilfe eine Stunde und bringt dem anderen drei, genügt schon eine Chance von mehr als einem Drittel (Nowak 2006).</li>
+<li><b>Gute Taten werden bekannt.</b> Der Ruf spricht sich herum, durch Gespräche, Bewertungen und Zeugnisse.</li>
+<li><b>Eine gute Tat schafft Mehrwert.</b> Sie bringt dem anderen mehr, als sie den Helfer kostet.</li>
+<li><b>Güte mit Augenmaß.</b> Ausnutzen wird nicht belohnt. Gutgläubige Hilfe allein macht Ausnutzer stark.</li>
+<li><b>Erfolg wird weitergegeben.</b> Kinder und andere übernehmen, was sich bewährt.</li>
+</ol>
+<p>Im Modell zeigt sich das über 1000 Jahre so: Mit den Grundeinstellungen wächst der Anteil der Hilfsbereiten von 40 auf fast 90 Prozent, und der Wohlstand pro Kopf verdoppelt sich ungefähr. Selbst in einem rauen Umfeld mit anfangs 10 Prozent Hilfsbereiten setzen sie sich durch. Wo Begegnungen anonym bleiben und das Umfeld zugleich rau ist, kommt sie dagegen kaum voran. Gerade hier liegt die Aufgabe: Wer für Wiederbegegnung und Sichtbarkeit sorgt, hilft der Nächstenliebe beim Gewinnen.</p>
+<p><b>Was die Geschichte dazu sagt:</b> Die Tötungsraten in Europa sind seit dem Mittelalter stark gesunken, von oft 20 bis 60 auf heute etwa eine pro 100.000 Einwohner und Jahr. Als Gründe gelten unter anderem Gerichte und mehr Selbstbeherrschung (Eisner). Wie genau sich die mittelalterlichen Zahlen beziffern lassen, ist unter Historikern umstritten (Schwerhoff und andere 2021). In 15 sehr unterschiedlichen Gesellschaften teilten Menschen umso fairer mit Fremden, je stärker sie in Handel eingebunden waren (Henrich und andere 2010). Und wo die westliche Kirche enge Clans auflöste, vertrauen und kooperieren Menschen heute stärker mit Fremden (Schulz und andere 2019). Das sind beobachtete Zusammenhänge und keine Beweise im Labor. Sie zeigen aber in dieselbe Richtung wie das Modell.</p>
+<h3 style="margin-top:24px">Quellen</h3>
+<ul class="small">
+<li>Axelrod, R. und Hamilton, W. D. (1981): The Evolution of Cooperation. Science 211, 1390–1396. <a href="https://doi.org/10.1126/science.7466396">doi.org/10.1126/science.7466396</a></li>
+<li>Nowak, M. A. und Sigmund, K. (1998): Evolution of indirect reciprocity by image scoring. Nature 393, 573–577. <a href="https://www.nature.com/articles/31225">nature.com/articles/31225</a></li>
+<li>Nowak, M. A. (2006): Five Rules for the Evolution of Cooperation. Science 314, 1560–1563, frei lesbar: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3279745/">PMC3279745</a>, Regeln für direkte und indirekte Gegenseitigkeit in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3279745/table/T1">Tabelle 1</a></li>
+<li>Eriksson, K., Vartanova, I., Strimling, P. und Simpson, B. (2018): Generosity pays: Selfish people have fewer children and earn less money. Journal of Personality and Social Psychology. Rund 60.000 Befragte in Europa und den USA: Die Selbstlosesten hatten die meisten Kinder, die mäßig Hilfsbereiten das höchste Einkommen. Ein beobachteter Zusammenhang, die Ursache ist offen. <a href="https://www.iffs.se/en/publications/journal-articles/generosity-pays/">Zusammenfassung des Instituts</a>, <a href="https://su.se/english/research/new-study-shows-unselfish-people-have-more-children-and-earn-more-money-1.406953">Universität Stockholm</a></li>
+<li>Rohde, D. L. T., Olson, S. und Chang, J. T. (2004): Modelling the recent common ancestry of all living humans. Nature 431, 562–566. <a href="https://www.nature.com/articles/nature02842">nature.com/articles/nature02842</a></li>
+<li>Simon, H. A. (1955): A Behavioral Model of Rational Choice. Quarterly Journal of Economics 69, 99–118. <a href="https://doi.org/10.2307/1884852">doi.org/10.2307/1884852</a></li>
+<li>Stern, N. (2006): The Economics of Climate Change (Stern Review), Abschlag von 0,1 Prozent pro Jahr für das Aussterberisiko. <a href="https://webarchive.nationalarchives.gov.uk/ukgwa/20100407172811/https://www.hm-treasury.gov.uk/stern_review_report.htm">Archiv der britischen Regierung</a></li>
+<li>Eisner, M.: Long-term historical trends in violent crime. Crime and Justice 30 (2003), 83–142. Überblick frei lesbar: <a href="https://www.vrc.crim.cam.ac.uk/system/files/documents/manuel-eisner-historical-trends-in-violence.pdf">Violence Research Centre, Cambridge</a></li>
+<li>Schwerhoff, G., Seebröker, B., Kästner, A. und Voigt, W. (2021): Hard numbers? The long-term decline in violence reassessed. Continuity and Change 36, 1–32. <a href="https://www.cambridge.org/core/product/7C5D6DC60C9D914D6F9FC079A8249649">cambridge.org</a></li>
+<li>Henrich, J. und andere (2010): Markets, religion, community size, and the evolution of fairness and punishment. Science 327, 1480–1484. <a href="https://coevolution.fas.harvard.edu/publications/market-religion-community-size-and-evolution-fairness-and">Harvard</a></li>
+<li>Schulz, J. F., Bahrami-Rad, D., Beauchamp, J. P. und Henrich, J. (2019): The Church, intensive kinship, and global psychological variation. Science 366. <a href="https://www.hks.harvard.edu/centers/cid/publications/church-intensive-kinship-and-global-psychological-variation">Harvard Kennedy School</a></li>
+<li>Harvard Study of Adult Development: <a href="https://www.adultdevelopmentstudy.org/">adultdevelopmentstudy.org</a></li>
+</ul>
+<p class="small mut">Jede Wertung ist der Durchschnitt vieler Durchläufe mit denselben Zufallszahlen für alle vier Denkarten, damit der Vergleich fair bleibt.</p>
+</div></section>
+<footer class="band simfuss small mut"><div class="wrap">Diese Simulation gehört zu <a href="./">„Grenzenlos denken“</a> von Tomas Hecker. Mehr Rechnungen im Buch <a href="https://tomas-hecker.github.io/mut-zur-zukunft/buch/">„Wir können uns die Zukunft leisten“</a>. <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>if(window.top!==window)document.querySelector('.simfuss').hidden=true</script>
+<script>
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const KE=0,BE=1,NL=2,BG=3;
+function simulate(P,my,seed){
+  const R=rng(seed),N=P.N,CS=8,H=P.years;
+  const strat=new Int8Array(N),age=new Float32Array(N),life=new Float32Array(N),rep=new Int8Array(N),desc=new Int8Array(N);
+  const circ=new Int32Array(N*CS),trust=new Float32Array(N*CS),pay=new Float64Array(N),smooth=new Float64Array(N);
+  const pick=()=>{const u=R();return u<P.fNL?NL:u<P.fNL+P.fKE?KE:BE};
+  for(let i=0;i<N;i++){strat[i]=P.all?my:pick();age[i]=20+R()*60;life[i]=75+R()*10;rep[i]=1;for(let k=0;k<CS;k++){let j;do j=Math.floor(R()*N);while(j===i);circ[i*CS+k]=j}}
+  strat[0]=my;age[0]=P.age;life[0]=80;desc[0]=1;let meAlive=age[0]<life[0];
+  const K=P.K,out={own:0,fam:0,allSum:0,ownC:[],famC:[],wel:[],dshare:[],nlShare:[],ownM:new Float64Array(H*K),famM:new Float64Array(H*K)};
+  let own=0,fam=0;const used=new Float64Array(N),Rp=new Float64Array(N),oR=new Float64Array(K),fR=new Float64Array(K);
+  for(let y=0;y<H;y++){
+    const disc=Math.pow(1-P.ext,y);
+    pay.fill(0);used.fill(0);
+    let nD=0;for(let i=0;i<N;i++)if(strat[i]===NL||strat[i]===BE)nD++;const fD=nD/N;
+    for(let i=0;i<N;i++)Rp[i]=(i===0||P.all)?(P.fam?H-y:Math.min(H-y,life[i]-age[i])):Math.min(20,life[i]-age[i]);
+    for(let e=0;e<K;e++){
+     for(let i=0;i<N;i++){
+        const s=strat[i];
+        let j,k=-1;
+        if(R()<P.pC){k=Math.floor(R()*CS);j=circ[i*CS+k]}
+        else{j=Math.floor(R()*N);if(R()<P.dem){for(let t=0;t<4&&!rep[j];t++)j=Math.floor(R()*N)}}
+        if(j===i)continue;
+        let help=false,expl=false,repV0=0;
+        if(s===BG)help=true;
+        else if(s===NL){used[i]+=P.dNL;help=rep[j]===1||R()<P.forg}
+        else if(s===BE){
+          if(used[i]+1<=P.C){used[i]+=1;
+            const r=Math.max(0,Rp[i]);repV0=P.b*fD*Math.min(1,r);
+            if(rep[j]){const circV=k>=0?P.b*P.T*0.1*Math.min(r*K*P.pC/CS,30):0;
+              help=repV0+circV>P.c}
+            if(!help&&k<0&&R()<P.pX)expl=P.g>P.q*repV0}
+        }
+        else if(s===KE&&R()<P.pX)expl=true;
+        if(help){const tr=k>=0?trust[i*CS+k]:0;pay[i]-=P.c;pay[j]+=P.b*(1+P.T*tr);
+          if(k>=0)trust[i*CS+k]=Math.min(1,tr+0.1);
+          if(R()<P.q)rep[i]=1}
+        else{if(k>=0)trust[i*CS+k]=0;if(expl){pay[i]+=P.g;pay[j]-=P.h;if(R()<P.q)rep[i]=0}else if(rep[j]&&R()<P.q)rep[i]=0}
+     }
+     oR[e]=meAlive?pay[0]:0;let fs=0;for(let i=0;i<N;i++)if(desc[i]&&!(i===0&&meAlive))fs+=pay[i];fR[e]=fs;
+    }
+    let pool=0;
+    for(let i=0;i<N;i++){const s=strat[i],val=Math.max(0,P.C-used[i])*P.v;pay[i]+=val*(rep[i]?1:P.mBad);pool+=val*((s===NL||s===BG)?P.spN:P.spE)}
+    let tot=0;for(let i=0;i<N;i++){pay[i]+=pool/N;tot+=pay[i]}
+    const wel=tot/N;
+    let dc=0,nl=0,fy=0;for(let i=0;i<N;i++){if(desc[i]){dc++;if(!(i===0&&meAlive))fy+=pay[i]}if(strat[i]===NL||strat[i]===BG)nl++}
+    const oy=meAlive?pay[0]:0,po=oy-oR[K-1],pf=fy-fR[K-1];
+    for(let e=0;e<K;e++){out.ownM[y*K+e]=own+disc*(oR[e]+(e+1)/K*po);out.famM[y*K+e]=fam+disc*(fR[e]+(e+1)/K*pf)}
+    own+=oy*disc;fam+=fy*disc;
+    out.allSum+=wel*disc;
+    out.ownC.push(own);out.famC.push(fam);out.wel.push(wel);out.dshare.push(dc/N);out.nlShare.push(nl/N);
+    // ageing, death, birth
+    let m=0,sd=0;for(let i=0;i<N;i++){smooth[i]=0.8*smooth[i]+0.2*pay[i];m+=smooth[i]}m/=N;for(let i=0;i<N;i++)sd+=(smooth[i]-m)**2;sd=Math.sqrt(sd/N)||1;
+    const w=new Float64Array(N);let W=0;
+    for(let i=0;i<N;i++){age[i]++;w[i]=(age[i]>=20&&age[i]<=55)?Math.exp(P.sel*(smooth[i]-m)/sd):0;W+=w[i]}
+    const draw=ex=>{let u=R()*W,i=0;for(;i<N;i++){u-=w[i];if(u<=0)break}i=Math.min(i,N-1);return i===ex?(i+1)%N:i};
+    for(let x=0;x<N;x++){if(age[x]<life[x])continue;
+      if(x===0&&meAlive)meAlive=false;
+      const a=draw(x),b=draw(x);
+      let ns=strat[R()<0.5?a:b];
+      if(R()<P.imit){ns=strat[draw(x)]}
+      if(R()<0.01)ns=Math.floor(R()*4);
+      strat[x]=ns;age[x]=20;life[x]=75+R()*10;rep[x]=(rep[a]+rep[b])>=1?1:0;desc[x]=(desc[a]||desc[b])?1:0;smooth[x]=m;
+      const pa=[a,b];for(let k=0;k<CS;k++){circ[x*CS+k]=k<2?pa[k]:(k<5?circ[pa[k%2]*CS+Math.floor(R()*CS)]:Math.floor(R()*N));if(circ[x*CS+k]===x)circ[x*CS+k]=(x+1)%N;trust[x*CS+k]=k<2?0.5:0}
+      for(let i=0;i<N;i++)for(let k=0;k<CS;k++)if(circ[i*CS+k]===x)trust[i*CS+k]=0;
+    }
+  }
+  out.own=own;out.fam=fam;return out;
+}
+</script><script>
+{
+const NAMES=['Kurzsichtiger Egoismus','Berechnender Egoismus','Nächstenliebe mit Augenmaß','Gutgläubige Hilfe'];
+const COL=['var(--c0)','var(--c1)','var(--c2)','var(--c3)'];
+const KINDS=[['Nimmt Hilfe an und hilft selbst nie. Nutzt jede Gelegenheit, sich auf Kosten anderer einen Vorteil zu verschaffen, auch wenn der Schaden beim anderen größer ist.','Fast keiner, alle Denkkraft bleibt frei'],
+['Rechnet bei jeder Begegnung aus, ob Helfen sich für ihn auszahlt: über den Ruf und über künftige Treffen innerhalb seines Zeithorizonts. Gegen Lebensende oder bei kurzem Horizont lohnt sich das Helfen für ihn immer seltener.','Hoch: eine volle Einheit pro Entscheidung'],
+['Liebt wie gute Eltern: hilft jedem mit gutem Ruf, so wie man sich selbst helfen würde, und verzeiht. Wer andere ausnutzt, bekommt mit einer gewissen Wahrscheinlichkeit eine neue Chance, seine Fehler werden aber nicht unterstützt. So verstanden ist das bedingungslose Güte, die erzieht.','Gering: ein Fünftel pro Entscheidung'],
+['Hilft jedem, immer, ohne hinzusehen. Damit unterstützt sie auch die, die nur nehmen. Zum Vergleich aufgenommen.','Fast keiner']];
+const HZ=[[10,'10 Jahre',0],[20,'20 Jahre',0],[80,'80 Jahre',0],[120,'Kinder und Enkel (120 Jahre)',1],[1000,'Alle Nachkommen (1000 Jahre)',1]];
+const MAIN=[['wSelf','Wie wichtig ist dir dein eigener Vorteil?',0,10,1,10,'',''],
+['wFam','Wie wichtig ist dir der Vorteil deiner Kinder und Nachkommen?',0,10,1,6,'',''],
+['wAll','Wie wichtig ist dir der Wohlstand aller Menschen?',0,10,1,4,'',''],
+['age','Dein Alter heute',15,75,1,35,' Jahre','Das Modell rechnet mit einer Lebenserwartung von 80 Jahren.'],
+['fNL','Hilfsbereite Menschen in deinem Umfeld',0,100,5,40,' %','Der Rest teilt sich auf die beiden Egoisten-Arten auf.'],
+['fKE','Kurzsichtige Egoisten in deinem Umfeld',0,100,5,30,' %','Berechnende Egoisten: 30 %'],
+['pC','Wie oft triffst du dieselben Menschen wieder?',0,100,5,50,' %','Anteil der Begegnungen mit deinem festen Kreis. Dorf oder Stammkunden: hoch. Großstadt oder Laufkundschaft: niedrig.'],
+['q','Wie sichtbar ist, was du tust?',0,100,1,30,' %','So oft erfahren andere von einer Tat und dein Ruf ändert sich.'],
+['b','Nutzen einer guten Tat',1,6,.5,3,'-fach','So viel bringt deine Hilfe dem anderen, gemessen an dem, was sie dich kostet.'],
+['C','Deine Denkkapazität pro Jahr',4,24,1,10,' Einheiten','So viele Entscheidungen kannst du im Jahr gründlich durchrechnen. Was übrig bleibt, fließt in eigene Vorhaben.'],
+['v','Mehrwert je frei gewordener Denkeinheit',0,2,.1,.5,' Punkte','Was eine freie Einheit Denkkraft an neuen Ideen, Kundennutzen und Projekten bringt.'],
+['pX','Gelegenheiten, andere auszunutzen',0,100,5,20,' %','So oft bietet eine Begegnung die Chance, sich auf Kosten des anderen einen Vorteil zu nehmen. Der kurzsichtige Egoist nutzt jede, der berechnende nur bei Fremden und wenn es sich für ihn rechnet.'],
+['g','Vorteil für den, der ausnutzt',0,3,.5,1,' Std.',''],
+['h','Schaden beim Ausgenutzten',0,10,.5,3,' Std.','Beispiel: Ich spare mir eine Stunde, der andere verliert drei.']];
+const FINE=[['K','Begegnungen pro Jahr, bei denen du helfen kannst',4,30,1,12,'',''],
+['forg','Wie verzeihend ist die Nächstenliebe?',0,100,5,20,' %','Chance, dass auch jemand mit schlechtem Ruf geholfen bekommt.'],
+['mBad','Ertrag eigener Vorhaben bei schlechtem Ruf',0,100,5,30,' %','Mit gutem Ruf kommt der volle Mehrwert als Nachfrage zurück.'],
+['spN','Mehrwert für alle, wenn man an andere denkt',0,100,5,100,' %','Anteil des Mehrwerts eigener Vorhaben, der zusätzlich bei allen ankommt.'],
+['spE','Mehrwert für alle bei rein eigennütziger Arbeit',0,100,5,30,' %',''],
+['T','Vertrauensbonus im festen Kreis',0,2,.1,1,'','1 heißt: Bei vollem Vertrauen ist gemeinsame Arbeit doppelt so viel wert.'],
+['dem','Nachfrage nach Menschen mit gutem Ruf',0,100,5,50,' %','So stark werden vertrauenswürdige Menschen bei neuen Kontakten bevorzugt.'],
+['sel','Wie stark Erfolg die Zahl der Kinder beeinflusst',0,1.5,.1,.5,'',''],
+['imit','Kinder, die die Denkart erfolgreicher Vorbilder übernehmen',0,50,5,10,' %',''],
+['ext','Aussterberisiko pro Jahr',0,1,.05,.1,' %','Der einzige Abschlag auf die Zukunft, wie im Stern-Bericht.'],
+['runs','Durchläufe pro Denkart (Genauigkeit)',6,80,2,24,'','Bei kurzen Horizonten rechnet das Modell entsprechend mehr Durchläufe (bei 10 Jahren das Achtfache). 1000 Jahre brauchen dafür einige Sekunden.']];
+const PRE=[['Dorf und Familie',{pC:70,q:60,fNL:50,fKE:20}],['Firma mit Stammkunden',{pC:50,q:40,v:.8,fNL:40,fKE:30}],['Anonyme Großstadt',{pC:5,q:2,dem:0,fNL:40,fKE:30}],['Raues Umfeld',{pC:40,q:30,fNL:10,fKE:70}]];
+const TABS=[['own','Mein Vorteil'],['fam','Vorteil meiner Nachkommen'],['wel','Wohlstand pro Kopf'],['ds','Anteil meiner Nachkommen'],['nl','Anteil Hilfsbereiter']];
+const $=id=>document.getElementById(id);
+let st={hz:2,all:0,tab:'own',ly:1,lx:0};const val={};
+const store=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem('ego-nl-v1',JSON.stringify({st,val}))}catch(e){}};
+const fmt=(x,s)=>(s<1?x.toLocaleString('de-DE',{maximumFractionDigits:2}):x)+'';
+function ctlHtml(c){const[id,l,mi,ma,s,d,u,h]=c;return `<div class="ctl"><label for="${id}"><span>${l}</span><output id="o_${id}"></output></label><input type="range" id="${id}" min="${mi}" max="${ma}" step="${s}" value="${d}">${h?`<small>${h}</small>`:''}</div>`}
+$('ctls').innerHTML=MAIN.map(ctlHtml).join('');$('ctls2').innerHTML=FINE.map(ctlHtml).join('');
+const ALL=[...MAIN,...FINE];
+function readAll(){for(const c of ALL){const e=$(c[0]);val[c[0]]=+e.value;$('o_'+c[0]).textContent=fmt(+e.value,c[4])+c[6]}
+ if(val.fNL+val.fKE>100){val.fKE=100-val.fNL;$('fKE').value=val.fKE;$('o_fKE').textContent=val.fKE+' %'}
+ $('fKE').nextElementSibling.textContent='Berechnende Egoisten: '+(100-val.fNL-val.fKE)+' % (der Rest)'}
+function setVals(o){for(const k in o){if($(k))$(k).value=o[k]}}
+const saved=store('ego-nl-v1');if(saved){Object.assign(st,saved.st||{});setVals(saved.val||{})}
+const btns=(el,items,cur,fn)=>{$(el).innerHTML=items.map((t,i)=>`<button aria-pressed="${i===cur}" data-i="${i}">${t}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.i)}};
+function drawButtons(){btns('hz',HZ.map(h=>h[1]),st.hz,i=>{st.hz=i;drawButtons();go()});
+ btns('mode',['Nur ich denke so','Alle denken so wie ich'],st.all,i=>{st.all=i;drawButtons();go()});
+ btns('tabs',TABS.map(t=>t[1]),TABS.findIndex(t=>t[0]===st.tab),i=>{st.tab=TABS[i][0];drawButtons();draw()});
+ btns('scale',['Werte: gleichmäßig','Werte: verdoppelnd'],st.ly,i=>{st.ly=i;save();drawButtons();draw()});
+ btns('scalex',['Zeit: gleichmäßig','Zeit: … 2,5 · 5 · 10 · 20 · 40 Jahre …'],st.lx,i=>{st.lx=i;save();drawButtons();draw()});
+ btns('presets',PRE.map(p=>p[0]),-1,i=>{setVals(PRE[i][1]);go()})}
+$('kinds').innerHTML=KINDS.map((k,i)=>`<tr><td><b style="color:${COL[i]}">${NAMES[i]}</b></td><td>${k[0]}</td><td>${k[1]}</td></tr>`).join('');
+$('legend').innerHTML=NAMES.map((n,i)=>`<span><b style="background:${COL[i]}"></b>${n}</span>`).join('');
+let res=null,token=0,timer=0;
+function params(){const[y,,fam]=HZ[st.hz];return{N:100,K:val.K,age:val.age,pC:val.pC/100,q:val.q/100,b:val.b,c:1,T:val.T,forg:val.forg/100,C:val.C,dNL:.2,v:val.v,spN:val.spN/100,spE:val.spE/100,mBad:val.mBad/100,dem:val.dem/100,sel:val.sel,imit:val.imit/100,fNL:val.fNL/100,fKE:val.fKE/100,ext:val.ext/100,pX:val.pX/100,g:val.g,h:val.h,all:!!st.all,fam:!!fam,years:y}}
+function go(){readAll();save();clearTimeout(timer);timer=setTimeout(run,200)}
+function run(){const my=++token,P=params(),runs=P.years>200?val.runs:Math.round(val.runs*Math.max(1,80/P.years)),Y=P.years;
+ const acc=[0,1,2,3].map(()=>({own:0,fam:0,all:0,own_s:new Float64Array(Y),fam_s:new Float64Array(Y),wel:new Float64Array(Y),ds:new Float64Array(Y),nl:new Float64Array(Y),own_m:new Float64Array(Y*P.K),fam_m:new Float64Array(Y*P.K)}));
+ let r=0;$('verdict').textContent='Die Rechnung läuft …';
+ const step=()=>{if(my!==token)return;const t0=performance.now();
+  while(r<runs&&performance.now()-t0<40){for(let s=0;s<4;s++){const o=simulate(P,s,1000+r),a=acc[s],g=P.all?o:simulate({...P,all:true},s,1000+r);a.own+=o.own;a.fam+=o.fam;a.all+=g.allSum/Y;
+   for(let y=0;y<Y;y++){a.own_s[y]+=o.ownC[y];a.fam_s[y]+=o.famC[y];a.wel[y]+=g.wel[y];a.ds[y]+=o.dshare[y];a.nl[y]+=o.nlShare[y]}for(let m=0;m<Y*P.K;m++){a.own_m[m]+=o.ownM[m];a.fam_m[m]+=o.famM[m]}}r++}
+  $('prog').style.width=(100*r/runs)+'%';
+  if(r<runs){setTimeout(step,0);return}
+  for(const a of acc){a.own/=runs;a.fam/=runs;a.all/=runs;for(const k of['own_s','fam_s','wel','ds','nl','own_m','fam_m'])for(let y=0;y<a[k].length;y++)a[k][y]/=runs}
+  res={acc,P,runs};show();draw()};
+ step()}
+function show(){const{acc,P}=res,w=[val.wSelf,val.wFam,val.wAll],W=w[0]+w[1]+w[2]||1;
+ const ms=['own','fam','all'].map(k=>{const mx=Math.max(...acc.map(a=>a[k]));return acc.map(a=>mx>0?100*a[k]/mx:0)});
+ const sc=acc.map((a,i)=>(w[0]*ms[0][i]+w[1]*ms[1][i]+w[2]*ms[2][i])/W);
+ const ord=[0,1,2,3].sort((a,b)=>sc[b]-sc[a]),best=ord[0],h=HZ[st.hz][1];
+ $('verdict').innerHTML=`Bei „${h}“ und deinen Vorlieben bringt <span style="color:${COL[best]}">${NAMES[best]}</span> am meisten.`;
+ $('rank').innerHTML=ord.map(i=>`<div class="row"><div class="lab"><span>${NAMES[i]}</span><span>${Math.round(sc[i])}</span></div><div class="bar"><i style="width:${Math.max(0,sc[i])}%;background:${COL[i]}"></i></div><div class="sub"><span>Mein Vorteil: ${Math.round(ms[0][i])}</span><span>Nachkommen: ${Math.round(ms[1][i])}</span><span>Alle: ${Math.round(ms[2][i])}</span></div></div>`).join('');
+ const ke=acc[0].own,nl=acc[2].own;let t=`So liest man die Zahlen: In jedem Teilergebnis erhält die beste Denkart 100, die anderen bekommen ihren Anteil daran. „Mein Vorteil: 20“ heißt also: ein Fünftel dessen, was die beste Denkart dir bringt. Die große Zahl rechts ist die Gesamtwertung, gewichtet nach deinen Vorlieben. Dein eigener Vorteil mit Nächstenliebe liegt hier bei ${Math.round(nl)} Punkten, mit kurzsichtigem Egoismus bei ${Math.round(ke)} Punkten.`;
+ if(P.years<=20)t+=' Bei diesem Horizont kommen im Durchschnitt erst 0,3 bis 0,8 Nachkommen hinzu. Ihr Teilergebnis ist klein und schwankt stärker als die anderen.';
+ t+=' Die Teilwertung „Alle“ zeigt den Wohlstand pro Kopf in einem Dorf, in dem alle so denken.';if(P.all&&P.years>200)t+=' Weil hier alle gleich denken, hängt das Teilergebnis „Nachkommen“ vor allem am Zufall, ob deine Familienlinie weiterlebt.';if(!P.all)t+=' „Mein Vorteil“ und „Nachkommen“ zeigen, was es dir bringt, wenn du allein so denkst und die anderen bleiben, wie sie sind.';
+ $('rankNote').textContent=t+` Durchschnitt aus ${res.runs} Durchläufen.`}
+const svg=$('svg');
+function draw(){if(!res)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const Y=res.P.years,K=res.P.K,pct=st.tab==='ds'||st.tab==='nl',lx=!!st.lx,sub=lx&&(st.tab==='own'||st.tab==='fam');
+ const key=sub?{own:'own_m',fam:'fam_m'}[st.tab]:{own:'own_s',fam:'fam_s',wel:'wel',ds:'ds',nl:'nl'}[st.tab],per=sub?1/K:1;
+ const L=W<520?58:80,R=12,T=26,B=34;const ly=!!st.ly,sc=pct?100:1;let lo=0,hi=0;for(const a of res.acc)for(const v0 of a[key]){const v=v0*sc;if(v>hi)hi=v;if(v<lo)lo=v}
+ if(pct&&!ly){const nice=[1,2,5,10,20,25,50,100];hi=nice.find(n=>n>=hi*1.05)||100}if(hi===lo)hi=lo+1;
+ const f=v=>ly?Math.log2(Math.max(1,v*sc)):v*sc,flo=ly?0:lo,fhi=ly?Math.max(1,Math.ceil(Math.log2(Math.max(2,hi)))):hi;
+ const t0=lx?1/K:1,lt=Math.log2(Y/t0),x=t=>L+(W-L-R)*(lx?Math.log2(t/t0)/lt:(t-1)/Math.max(1,Y-1)),yy=v=>T+(H-T-B)*(1-(f(v)-flo)/(fhi-flo));
+ const nf=v=>pct?v.toLocaleString('de-DE',{maximumFractionDigits:1})+' %':Math.abs(v)>=1e6?(v/1e6).toLocaleString('de-DE',{maximumFractionDigits:1})+' Mio.':Math.abs(v)>=1e4?Math.round(v/1e3)+' Tsd.':Math.round(v).toLocaleString('de-DE');
+ const tf=t=>t<0.25?Math.round(t*52)+' Wo.':t<1?(t*12).toLocaleString('de-DE',{maximumFractionDigits:1})+' Mon.':t.toLocaleString('de-DE',{maximumFractionDigits:2})+' J.';
+ let g='';const nt=W<520?3:5;
+ if(ly){const n=fhi,stp=Math.max(1,Math.ceil(n/(W<520?5:9)));for(let e=0;e<=n;e+=stp){const v=2**e,py=yy(v/sc);g+=`<line x1="${L}" x2="${W-R}" y1="${py}" y2="${py}" stroke="var(--line)"/><text x="${L-6}" y="${py+4}" text-anchor="end" font-size="12" fill="var(--mut)">${nf(v)}</text>`}}
+ else for(let k=0;k<=nt;k++){const v=lo+(hi-lo)*k/nt,py=yy(v/sc);g+=`<line x1="${L}" x2="${W-R}" y1="${py}" y2="${py}" stroke="var(--line)"/><text x="${L-6}" y="${py+4}" text-anchor="end" font-size="12" fill="var(--mut)">${nf(v)}</text>`}
+ if(lx){const ts=[];for(let k=-10;k<8;k++){const t=10*2**k;if(t>=t0*0.999&&t<=Y*1.001)ts.push(t)}const stp=Math.max(1,Math.ceil(58/((W-L-R)/lt)));
+  ts.forEach((t,n)=>{const px=x(t);g+=`<line x1="${px}" x2="${px}" y1="${T}" y2="${H-B}" stroke="var(--line)"/>`;if((ts.length-1-n)%stp===0)g+=`<text x="${px}" y="${H-10}" text-anchor="middle" font-size="${W<520?11:12}" fill="var(--mut)">${tf(t)}</text>`})}
+ else for(let k=0;k<=4;k++){const yr=Math.round((Y-1)*k/4),px=x(yr+1);g+=`<text x="${px}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mut)">${yr+1}${k===4?' J.':''}</text>`}
+ res.acc.forEach((a,i)=>{const arr=a[key],n=arr.length,step=lx?1:Math.max(1,Math.floor(n/400));let d='';for(let m=0;m<n;m+=step){const t=(m+1)*per;if(lx&&t<t0)continue;d+=(d?'L':'M')+x(t).toFixed(1)+' '+yy(arr[m]).toFixed(1)}g+=`<path d="${d}" fill="none" stroke="${COL[i]}" stroke-width="${i===2?3:2}" stroke-linejoin="round"/>`});
+ const ax={own:'Stunden, aufsummiert',fam:'Stunden, aufsummiert',wel:'Stunden pro Person und Jahr',ds:'Prozent der Dorfbewohner',nl:'Prozent der Dorfbewohner'}[st.tab];
+ g+=`<text x="12" y="${T+(H-T-B)/2}" transform="rotate(-90 12 ${T+(H-T-B)/2})" text-anchor="middle" font-size="12" fill="var(--mut)">${ax}</text>${pct?'':`<text x="${L}" y="14" font-size="12" fill="var(--mut)">1 Punkt ≈ 1 Stunde Hilfe${ly?', jede Rasterlinie verdoppelt den Wert':''}</text>`}${pct&&ly?`<text x="${L}" y="14" font-size="12" fill="var(--mut)">Jede Rasterlinie verdoppelt den Anteil</text>`:''}`;
+ svg.innerHTML=g;
+ const notes={own:'Dein eigener Vorteil, aufsummiert über die Jahre, solange du lebst (Punkte).',fam:'Vorteil aller deiner Nachkommen zusammen, aufsummiert (Punkte). Wächst mit ihrer Zahl.',wel:'Durchschnittlicher Wohlstand pro Person und Jahr im ganzen Dorf (Punkte).'+' Jede Linie zeigt ein Dorf, in dem alle Menschen so denken. Diese Kurve und die Teilwertung „Alle“ rechnen immer so, unabhängig von der Wahl oben.',ds:'Anteil der Menschen im Dorf, die von dir abstammen, im Durchschnitt aller Durchläufe. In jedem einzelnen Durchlauf stammen nach rund 200 Jahren entweder fast alle von dir ab, oder deine Linie ist ausgestorben. Die Höhe, bei der die Kurve waagerecht wird, ist darum die Chance, dass deine Linie weiterlebt.'+(res.P.all?' Weil hier alle gleich denken, hat keine Linie einen Vorteil: Unterschiede zwischen den Kurven sind Zufall.':''),nl:'Anteil der Menschen, die hilfsbereit denken (Nächstenliebe oder gutgläubige Hilfe).'};
+ $('figNote').textContent=notes[st.tab]}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$('ctls').oninput=go;$('ctls2').oninput=go;
+$('reset').onclick=()=>{for(const c of ALL)$(c[0]).value=c[5];st={hz:2,all:0,tab:'own',ly:1,lx:0};drawButtons();go()};
+drawButtons();readAll();
+$('adv').addEventListener('toggle',()=>{if($('adv').open){if(!res)go();else setTimeout(draw,50)}});
+// ---------- einfache Ansicht ----------
+const SQ1=[['Mein Leben',80,0],['Kinder und Enkel',120,1],['Alle Nachkommen (1000 Jahre)',1000,1]];
+const SQ2=[['Dorf und Familie',{pC:70,q:60,fNL:50,fKE:20}],['Firma mit Stammkunden',{pC:50,q:40,v:.8,fNL:40,fKE:30}],['Anonyme Großstadt',{pC:5,q:2,dem:0,fNL:40,fKE:30}]];
+const SQ3=['Mein Vorteil','Meine Familie','Alle Menschen'];
+let ss={a:0,b:1,c:0};try{Object.assign(ss,JSON.parse(localStorage.getItem('ego-nl-simple'))||{})}catch(e){}
+let sTok=0,sRes=null;
+function sParams(){const d={};for(const c of ALL)d[c[0]]=c[5];Object.assign(d,SQ2[ss.b][1]);const[,y,fam]=SQ1[ss.a];
+ return{N:100,K:d.K,age:d.age,pC:d.pC/100,q:d.q/100,b:d.b,c:1,T:d.T,forg:d.forg/100,C:d.C,dNL:.2,v:d.v,spN:d.spN/100,spE:d.spE/100,mBad:d.mBad/100,dem:d.dem/100,sel:d.sel,imit:d.imit/100,fNL:d.fNL/100,fKE:d.fKE/100,ext:d.ext/100,pX:d.pX/100,g:d.g,h:d.h,all:ss.c===2,fam:!!fam,years:y}}
+function sButtons(){btns('sq1',SQ1.map(x=>x[0]),ss.a,i=>{ss.a=i;sRun()});btns('sq2',SQ2.map(x=>x[0]),ss.b,i=>{ss.b=i;sRun()});btns('sq3',SQ3,ss.c,i=>{ss.c=i;sRun()})}
+function sRun(){sButtons();try{localStorage.setItem('ego-nl-simple',JSON.stringify(ss))}catch(e){}
+ const my=++sTok,P=sParams(),Y=P.years,K=P.K,runs=Y>200?12:24,key=ss.c===0?'ownM':ss.c===1?'famM':'wel',len=key==='wel'?Y:Y*K;
+ const acc=[new Float64Array(len),new Float64Array(len)],tot=[0,0];let r=0;$('sBig').textContent='Die Rechnung läuft …';$('sTxt').textContent='';
+ const step=()=>{if(my!==sTok)return;const t0=performance.now();
+  while(r<runs&&performance.now()-t0<40){[0,2].forEach((s,n)=>{const o=simulate(P,s,500+r),arr=o[key];for(let m=0;m<len;m++)acc[n][m]+=arr[m];tot[n]+=key==='wel'?o.allSum/Y:arr[len-1]});r++}
+  $('sProg').style.width=(100*r/runs)+'%';if(r<runs){setTimeout(step,0);return}
+  for(const a of acc)for(let m=0;m<len;m++)a[m]/=runs;sRes={acc,tot:tot.map(x=>x/runs),P,key,len};sShow();sDraw()};
+ step()}
+const fH=v=>Math.round(v).toLocaleString('de-DE');
+function sShow(){const{tot,P}=sRes,[eg,nl]=tot,h=SQ1[ss.a][0],w=SQ2[ss.b][0];
+ const what=ss.c===0?'dir selbst':ss.c===1?'deinen Nachkommen zusammen':'jedem Menschen im Dorf, wenn alle so denken,';
+ let big;if(eg<=0)big=`Mit Nächstenliebe bleibt <em>${what}</em> ein Gewinn, Egoismus führt hier ins Minus.`;
+ else{const q=nl/eg;big=q>=1.15?`Nächstenliebe bringt ${what} etwa <em>${q.toLocaleString('de-DE',{maximumFractionDigits:1})}-mal so viel</em> wie Egoismus.`:q>0.87?`Nächstenliebe und Egoismus bringen ${what} hier etwa gleich viel.`:`Hier bringt Egoismus ${what} mehr, Nächstenliebe erreicht ${Math.round(q*100)} Prozent davon.`}
+ $('sBig').innerHTML=big;
+ const unit=ss.c===2?'Stunden pro Person und Jahr im Durchschnitt':'Stunden insgesamt';
+ $('sTxt').textContent=`${h}, ${w}: Nächstenliebe ${fH(nl)}, Egoismus ${fH(eg)} ${unit}. 1 Stunde steht für den Aufwand einer guten Tat.`+(ss.c===2?'':' Gerechnet ist, dass nur du so denkst und die anderen bleiben, wie sie sind.')}
+const sSvg=$('sSvg');
+function sDraw(){if(!sRes)return;const W=sSvg.clientWidth,H=sSvg.clientHeight;if(!W)return;const{acc,P,key,len}=sRes,Y=P.years,per=key==='wel'?1:1/P.K;
+ const L=W<520?50:64,R=10,T=10,B=30;let lo=0,hi=1;for(const a of acc)for(const v of a){if(v>hi)hi=v;if(v<lo)lo=v}
+ const t0=per,lt=Math.log2(Y/t0),x=t=>L+(W-L-R)*Math.log2(t/t0)/lt,y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ let g='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,py=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${py}" y2="${py}" stroke="var(--line)"/><text x="${L-6}" y="${py+4}" text-anchor="end" font-size="12" fill="var(--mut)">${Math.abs(v)>=1e4?fH(v/1e3)+' Tsd.':fH(v)}</text>`}
+ const tf=t=>t<0.25?Math.round(t*52)+' Wo.':t<1?(t*12).toLocaleString('de-DE',{maximumFractionDigits:1})+' Mon.':t.toLocaleString('de-DE',{maximumFractionDigits:2})+' J.';
+ const ts=[];for(let k=-10;k<8;k++){const t=10*2**k;if(t>=t0*.999&&t<=Y*1.001)ts.push(t)}const stp=Math.max(1,Math.ceil(58/((W-L-R)/lt)));
+ ts.forEach((t,n)=>{const px=x(t);g+=`<line x1="${px}" x2="${px}" y1="${T}" y2="${H-B}" stroke="var(--line)"/>`;if((ts.length-1-n)%stp===0)g+=`<text x="${px}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${tf(t)}</text>`});
+ [['var(--c0)',0,2],['var(--c2)',1,3]].forEach(([c,n,sw])=>{let d='';for(let m=0;m<len;m++)d+=(d?'L':'M')+x((m+1)*per).toFixed(1)+' '+y(acc[n][m]).toFixed(1);g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round"/>`});
+ sSvg.innerHTML=g}
+const sro=new ResizeObserver(sDraw);sro.observe(sSvg);
+
+// ---------- feste Ergebnis-Diagramme ----------
+const RD={"ch1":{"t":[0.0833,0.1667,0.25,0.3333,0.4167,0.5,0.5833,0.6667,0.75,0.8333,0.9167,1,1.0833,1.1667,1.25,1.3333,1.4167,1.5,1.5833,1.6667,1.75,1.9167,2,2.0833,2.25,2.3333,2.5,2.6667,2.8333,3,3.1667,3.3333,3.5833,3.75,4,4.25,4.5,4.75,5,5.3333,5.6667,6,6.3333,6.6667,7.0833,7.5,7.9167,8.4167,8.9167,9.5,10,10.5833,11.25,11.9167,12.5833,13.3333,14.1667,15,15.9167,16.8333,17.8333,18.9167,20,21.25,22.5,23.8333,25.25,26.75,28.3333,30,31.75,33.6667,35.6667,37.75,40,42.4167,44.9167,47.5833,50.4167,53.4167,56.5833,59.9167,63.5,67.25,71.25,75.5,80],"s":[[2.8,5.3,7.3,9.5,12,13.9,16.5,18.5,20.9,23,24.4,25.9,27.8,29.9,31.7,33.8,35.7,37.9,39.6,41.5,43.1,46.3,47.6,49.6,53,54.7,57.8,60.4,63.3,65.3,68,70.6,74.8,77.5,80.9,84.6,88.6,92.4,95.2,99.5,103.7,107.8,112.1,115.5,120.1,124.5,128.7,133.6,138.2,143,147.2,151.3,156.2,160.6,164.9,169.6,174.4,178.6,184.5,189.5,195.1,200.9,205.4,211.6,218.2,224.8,232.1,240.4,248,256.5,265.2,274.3,284.7,295.8,309.9,324.1,336.2,336.5,336.5,336.5,336.5,336.5,336.5,336.5,336.5,336.5,336.5],[1.7,3.4,4.7,6,7.2,8.6,9.9,11.3,13,14.5,15.1,15.8,17.6,19.5,21.2,22.8,24.4,25.9,27.3,28.9,30.3,32,32.7,34.3,37.7,39.6,42.6,45.6,49,50.2,53.6,56.7,62,64.4,67.2,72.1,76.8,80.8,83.4,89.2,95.5,99.9,105.3,111.5,117.7,126.2,132.7,141.6,150.9,160.5,168.1,179.8,190.1,201.8,214.6,227.4,241.4,255.5,271.3,288.5,307.6,326.6,346.7,368.7,391.1,415.8,440.8,468.7,496.2,527.1,560,595.2,630.4,667.1,706.7,749.5,798.3,799,799,799,799,799,799,799,799,799,799]]},"ch2":{"s":[[-1.4,-1.65,-1.65,-1.7,-1.75,-1.74,-1.72,-1.75,-1.72,-1.76,-1.74,-1.74,-1.69,-1.64,-1.61,-1.66,-1.65,-1.62,-1.74,-1.66,-1.72,-1.75,-1.64,-1.69,-1.66,-1.7,-1.6,-1.7,-1.7,-1.71,-1.58,-1.64,-1.71,-1.66,-1.67,-1.65,-1.67,-1.69,-1.57,-1.65,-1.67,-1.7,-1.65,-1.57,-1.66,-1.66,-1.62,-1.65,-1.67,-1.6,-1.55,-1.56,-1.58,-1.69,-1.6,-1.63,-1.54,-1.61,-1.6,-1.62,-1.58,-1.57,-1.59,-1.57,-1.67,-1.64,-1.56,-1.56,-1.59,-1.52,-1.6,-1.61,-1.59,-1.62,-1.52,-1.59,-1.54,-1.59,-1.62,-1.58],[19.64,18.63,18.84,19.2,19.52,19.67,19.68,20.15,20.15,20.04,20.33,20.09,20.36,20.29,20.2,20.59,20.35,20.28,20.58,20.17,20.47,20.5,20.16,20.2,20.43,20.47,20.24,20.5,20.42,20.46,20.27,20.27,20.32,20.48,20.43,20.34,20.45,20.43,20.45,20.58,20.52,20.63,20.57,20.58,20.55,20.64,20.48,20.4,20.48,20.44,20.45,20.38,20.58,20.18,20.29,20.56,20.62,20.7,20.65,20.59,20.69,20.44,20.59,20.61,20.61,20.59,20.55,20.57,20.57,20.64,20.69,20.89,20.75,20.62,20.62,20.61,20.58,20.5,20.59,20.85],[32.09,33.42,34.79,36.04,37.35,38.47,39.53,40.61,41.59,42.45,43.09,43.8,44.27,44.57,44.89,45.39,45.39,45.53,45.57,45.81,45.73,45.95,45.88,45.87,45.98,45.73,45.8,45.89,45.82,45.88,45.88,45.8,45.85,45.99,45.92,45.88,45.98,45.91,45.86,45.72,45.86,45.83,45.97,45.99,45.84,45.66,45.43,45.46,45.6,45.56,45.6,45.47,45.49,45.49,45.43,45.57,45.4,45.45,45.46,45.48,45.45,45.59,45.7,45.68,45.63,45.73,45.26,45.53,45.43,45.5,45.27,45.36,45.37,45.34,45.21,45.26,45.44,45.41,45.42,45.46],[34.48,35.8,37.17,38.42,39.73,40.84,41.91,43,43.97,44.84,45.47,46.21,46.63,46.92,47.26,47.76,47.75,47.91,47.95,48.18,48.14,48.3,48.27,48.27,48.32,48.14,48.14,48.24,48.17,48.25,48.21,48.19,48.22,48.37,48.3,48.22,48.28,48.25,48.17,48.04,48.22,48.18,48.36,48.36,48.21,47.86,47.76,47.81,47.98,47.84,47.86,47.74,47.74,47.8,47.57,47.81,47.57,47.58,47.6,47.64,47.7,47.83,47.79,47.8,47.83,47.95,47.44,47.62,47.5,47.58,47.28,47.43,47.49,47.48,47.38,47.26,47.46,47.3,47.38,47.4]]},"ch3":{"s":[[0.41,0.41,0.43,0.45,0.48,0.5,0.51,0.53,0.55,0.58,0.61,0.63,0.66,0.69,0.71,0.73,0.75,0.76,0.78,0.78,0.8,0.81,0.82,0.82,0.83,0.84,0.85,0.86,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.94,0.95,0.95,0.96,0.96,0.96,0.97,0.97,0.97,0.97,0.97,0.97,0.97,0.97,0.97,0.97,0.97,0.97,0.97,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.99,0.98,0.99,0.99,0.99,0.98,0.99,0.99,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.99,0.99,0.99,0.98,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.98,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.98,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99,0.99],[0.11,0.11,0.13,0.14,0.16,0.19,0.2,0.22,0.25,0.28,0.32,0.35,0.39,0.43,0.47,0.5,0.53,0.56,0.59,0.62,0.65,0.67,0.7,0.73,0.76,0.78,0.79,0.81,0.82,0.83,0.84,0.84,0.85,0.85,0.85,0.86,0.86,0.86,0.86,0.86,0.86,0.86,0.87,0.87,0.87,0.87,0.88,0.88,0.88,0.88,0.88,0.89,0.89,0.9,0.9,0.9,0.91,0.91,0.91,0.91,0.92,0.92,0.92,0.92,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.94,0.94,0.93,0.93,0.94,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.93,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.93,0.93,0.93,0.93,0.92,0.92,0.93,0.92,0.93,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.93,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.92,0.91,0.91,0.91,0.91,0.9,0.9,0.9,0.89,0.89,0.89,0.89,0.88,0.88,0.88,0.88,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87,0.87],[0.11,0.1,0.1,0.1,0.09,0.09,0.08,0.08,0.07,0.06,0.06,0.05,0.05,0.04,0.04,0.04,0.04,0.04,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.03,0.03,0.03,0.03,0.03,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.05,0.04,0.05,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.07,0.06,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.06,0.06,0.06,0.06,0.06,0.06,0.05,0.05,0.05,0.05,0.04,0.04,0.04,0.03,0.03,0.02,0.02,0.02,0.02,0.02]]}};
+function rChart(id,series,cols,o){const s=$(id),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=46,R=10,T=10,B=28;
+ let lo=0,hi=0;for(const a of series)for(const v of a){if(v>hi)hi=v;if(v<lo)lo=v}if(o.pct)hi=1;
+ const n=series[0].length,tx=o.t||series[0].map((_,i)=>i),t0=tx[0],t1=tx[n-1],x=t=>L+(W-L-R)*(o.log?Math.log(t/t0)/Math.log(t1/t0):(t-t0)/(t1-t0)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ let g='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${o.pct?Math.round(v*100)+' %':Math.round(v)}</text>`}
+ if(lo<0)g+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)"/>`;
+ for(const [tv,lab] of o.ticks)g+=`<text x="${x(tv)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${lab}</text>`;
+ series.forEach((a,i)=>{let d='';a.forEach((v,k)=>d+=(d?'L':'M')+x(tx[k]).toFixed(1)+' '+y(v).toFixed(1));g+=`<path d="${d}" fill="none" stroke="${cols[i]}" stroke-width="2.5" stroke-linejoin="round"/>`});
+ s.innerHTML=g}
+function rDraw(){
+ rChart('r1',RD.ch1.s,['var(--c0)','var(--c2)'],{t:RD.ch1.t,log:true,ticks:[[1/12,'1 Mon.'],[1,'1 J.'],[10,'10 J.'],[80,'80 J.']]});
+ const t2=RD.ch2.s[0].map((_,i)=>1+i*79/(RD.ch2.s[0].length-1));rChart('r2',RD.ch2.s,['var(--c0)','var(--c1)','var(--c2)','var(--c3)'],{t:t2,ticks:[[1,'1 J.'],[20,'20'],[40,'40'],[60,'60'],[80,'80 J.']]});
+ const t3=RD.ch3.s[0].map((_,i)=>1+i*999/(RD.ch3.s[0].length-1));rChart('r3',RD.ch3.s,['var(--c2)','var(--c3)','var(--c0)'],{t:t3,pct:true,ticks:[[1,'1 J.'],[250,'250'],[500,'500'],[750,'750'],[1000,'1000 J.']]})}
+const rro=new ResizeObserver(rDraw);['r1','r2','r3'].forEach(i=>rro.observe($(i)));
+sRun();
+}
+</script></body></html>

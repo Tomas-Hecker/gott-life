@@ -486,3 +486,63 @@ body.leser{background:var(--pult);color:var(--pult-text);font-family:var(--sans)
 .video .play span{position:absolute;left:0;right:0;bottom:1rem;text-align:center;color:var(--perl);font:600 .8rem/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
 .video .play:hover svg circle:last-of-type{fill:var(--goldhell)}
 .video .small{margin-top:.7rem}
+
+/* Online-Lesefassung „Die Welt geht nicht unter, sie geht auf“ */
+.hb .eyebrow,.hb .eyebrow a{color:var(--hoffnung)}
+.hb h1 .knum{display:block;font:600 .8rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--morgengold);margin-bottom:.5rem}
+.hb .text-inhalt h2{color:var(--hoffnung)}
+.hb .text-inhalt h3{font-size:1.25rem;margin:1.8rem 0 .7rem;color:var(--hoffnung)}
+.entwurf{display:inline-block;margin-top:1rem;background:var(--hellgruen);color:var(--hoffnung);font:600 .78rem/1.4 var(--sans);letter-spacing:.04em;padding:.45rem .8rem;border-radius:999px}
+.teil-auftakt{background:var(--hoffnung);color:var(--perl);border-radius:6px;padding:1.6rem 1.6rem 1.8rem;margin-bottom:2.2rem}
+.teil-auftakt .eyebrow{color:var(--morgengold)}
+.teil-titel{font:500 clamp(1.9rem,1.5rem + 1.6vw,2.6rem)/1.1 var(--serif);margin-top:.3rem}
+.teil-auftakt .epigraph{margin-top:1.1rem;border-left-color:var(--morgengold);color:var(--perl)}
+.epigraph{margin:1.6rem 0;padding-left:1.1rem;border-left:2px solid var(--morgengold);font-style:italic;font-size:1.15rem;line-height:1.55}
+.epigraph p + p{margin-top:.6rem}
+.epigraph p:last-child:not(:first-child){font:400 .9rem/1.5 var(--sans);font-style:normal;color:inherit;opacity:.8}
+.kurz{background:var(--hellgruen);border-radius:6px;padding:1.1rem 1.3rem 1.2rem;margin:1.6rem 0 .4rem;font-size:1.18rem;line-height:1.55}
+.kg-label{display:block;font:600 .75rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--hoffnung);margin-bottom:.35rem}
+.text-inhalt blockquote{margin:1.3rem 0;padding:0 0 0 1.2rem;border-left:3px solid var(--hoffnung)}
+.text-inhalt blockquote p{font-size:1.18rem}
+.text-inhalt blockquote.gebet{border-left-color:var(--morgengold)}
+.text-inhalt blockquote.gebet em{display:block;color:#2F7A4F;padding-left:1.2rem}
+.deutungsraum{background:var(--hellgruen);border-radius:6px;padding:1.3rem 1.4rem 1.5rem;margin:2rem 0}
+.deutungsraum .dr-head{display:flex;align-items:center;gap:.5rem;font:600 .78rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--hoffnung)}
+.deutungsraum .dr-q{font:500 1.35rem/1.3 var(--serif)!important;margin:.5rem 0 1rem;color:var(--hoffnung)}
+.deutungsraum blockquote{border-left-color:var(--hoffnung);background:rgba(255,255,255,.45);padding:.8rem 1rem;border-radius:0 4px 4px 0}
+.deutungsraum .dr-sure{border-top:1px solid rgba(30,70,52,.25);padding-top:.9rem;margin-top:1rem}
+.deutungsraum p{font-size:1.12rem!important}
+table.dr,table.plain{width:100%;border-collapse:collapse;font:400 .95rem/1.5 var(--sans);margin:1rem 0;min-width:30rem}
+table.dr th,table.dr td,table.plain th,table.plain td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid rgba(30,70,52,.2)}
+table.dr th{font-weight:600}
+table.dr th.angst{color:#7A4B2A}
+table.dr th.hoff{color:var(--hoffnung)}
+table.dr td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+.chart{margin:2rem 0}
+.chart svg{width:100%;height:auto;display:block}
+.chart figcaption{font:400 .88rem/1.5 var(--sans);color:var(--muted);margin-top:.6rem}
+.quelle{font:400 .9rem/1.5 var(--sans);color:var(--muted)}
+.bibelvermerk{margin-top:2.4rem;font:400 .85rem/1.5 var(--sans);color:var(--muted)}
+.hb .blaettern a span{color:var(--hoffnung)}
+.hb .tliste li::marker{color:var(--hoffnung)}
+.hb .fussnoten li::marker{color:var(--hoffnung)}
+
+.simrahmen{width:100%;border:1px solid var(--linie);border-radius:6px;display:block;min-height:900px;background:#fbfaf7;margin-top:1.4rem}
+
+/* Online-Lesefassung „Bis er es findet“ */
+.bef .eyebrow,.bef .eyebrow a{color:var(--moos)}
+.bef h1 .knum{display:block;font:600 .8rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tief);margin-bottom:.5rem}
+.bef .entwurf{background:var(--perl);color:var(--tief);border:1px solid var(--linie)}
+.bef .text-inhalt h2{color:var(--tief)}
+.kapitel .kasten .dr-label{font:600 .74rem/1.35 var(--sans)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--moos);margin:0 0 .3rem}
+.kapitel .kasten.dr{background:#EEF2E4;border-color:transparent;border-left:4px solid var(--moos)}
+.kapitel .kasten.dr p b{font:600 .82rem/1.4 var(--sans);letter-spacing:.04em;color:var(--tief)}
+.kapitel .kasten.stimme{border-left:4px solid var(--gold)}
+.kapitel .kasten.mythos{border-left:4px solid var(--gold)}
+table.tsagt{width:100%;border-collapse:collapse;font:400 .95rem/1.5 var(--sans);min-width:28rem}
+table.tsagt th,table.tsagt td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--linie)}
+table.tsagt th{font-weight:600;color:var(--tief)}
+.table-wrap{overflow-x:auto}
+.kapitel .zeilen .gtitel{font-style:normal;font-weight:600;margin-bottom:.5rem}
+.kapitel .zeilen p{line-height:1.6}
