@@ -2,7 +2,7 @@
 (function () {
   var d = document.getElementById('leiste');
   if (!d) return;
-  var breit = window.matchMedia('(min-width: 1000px)');
+  var breit = window.matchMedia('(min-width: 900px)');
   function passe() { d.open = breit.matches; }
   passe();
   breit.addEventListener ? breit.addEventListener('change', passe) : breit.addListener(passe);

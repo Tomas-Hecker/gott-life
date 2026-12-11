@@ -566,13 +566,13 @@ main.herz-text.mit-leiste{--leiste-akzent:var(--rot);--leiste-hell:var(--rosehel
 .leiste li > a{display:flex;gap:.7rem;align-items:baseline;padding:.42rem .6rem;border-radius:8px;
   color:var(--tinte);text-decoration:none;font-size:.93rem;line-height:1.35}
 .leiste li > a:hover{background:var(--band)}
-.leiste .ln{flex:none;min-width:1.4rem;font-weight:600;color:var(--leiste-akzent);font-variant-numeric:tabular-nums}
+.leiste .ln{flex:none;min-width:1.6rem;margin-right:.1rem;font-weight:600;color:var(--leiste-akzent);font-variant-numeric:tabular-nums}
 .leiste li.aktiv > a{background:var(--leiste-hell);font-weight:600}
 .leiste-ab{margin:.25rem 0 .5rem 1.25rem !important;border-left:2px solid var(--linie)}
 .leiste-ab a{padding:.32rem .7rem !important;font-size:.86rem !important;color:var(--muted) !important;border-radius:0 6px 6px 0 !important}
 .leiste-ab a:hover{color:var(--tinte) !important}
 .leiste-ab a.jetzt{color:var(--tinte) !important;box-shadow:inset 2px 0 0 var(--leiste-akzent);font-weight:600}
-@media (min-width:1000px){
+@media (min-width:900px){
   main.mit-leiste{display:grid;grid-template-columns:19rem minmax(0,1fr);align-items:start}
   main.mit-leiste > .leiste{position:sticky;top:0;height:100vh;border-bottom:0;border-right:1px solid var(--linie)}
   main.mit-leiste > .leiste > summary{pointer-events:none;padding:1.4rem 1.3rem .4rem;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
