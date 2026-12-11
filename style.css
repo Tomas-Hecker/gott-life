@@ -476,3 +476,13 @@ body.leser{background:var(--pult);color:var(--pult-text);font-family:var(--sans)
 @media (min-width:760px){.grenzenlos{grid-template-columns:minmax(0,1fr) auto}}
 .grid3{display:grid;gap:clamp(1.25rem,.8rem + 1.5vw,2.5rem)}
 @media (min-width:980px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Predigt: Vorschaubild, das Video lädt erst beim Klick */
+.predigt{display:grid;gap:1.5rem clamp(2rem,1rem + 3vw,4rem);align-items:center}
+@media (min-width:880px){.predigt{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.video .play,.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:4px}
+.video .play{position:relative;padding:0;cursor:pointer;background:var(--moos);overflow:hidden}
+.video .play svg{width:100%;height:100%;display:block}
+.video .play span{position:absolute;left:0;right:0;bottom:1rem;text-align:center;color:var(--perl);font:600 .8rem/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.video .play:hover svg circle:last-of-type{fill:var(--goldhell)}
+.video .small{margin-top:.7rem}

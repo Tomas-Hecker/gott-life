@@ -105,12 +105,17 @@
 </div>
 </div></section>
 
-<section class="section band" id="predigt"><div class="wrap"><div class="grenzenlos">
-<div><p class="eyebrow">Predigt zum Anschauen · Gottesdienst am 1. November 2026</p><h2 style="margin:.4rem 0 .6rem">Vergebung – Zeige mir deine Sicht</h2>
+<section class="section band" id="predigt"><div class="wrap predigt">
+<div><p class="eyebrow">Predigt · Gottesdienst am 1. November 2026</p><h2 style="margin:.4rem 0 .8rem">Vergebung – Zeige mir deine Sicht</h2>
 <p>Ein Hummer muss seinen Panzer ablegen, damit er wachsen kann. Auch wir tragen manchmal innere Panzer, nicht aus Bosheit, sondern weil wir verletzt worden sind. Eine Predigt über Vergebung ohne Druck, zu <a class="bs" href="https://www.bibleserver.com/LUT/Matth%C3%A4us18%2C21-35" title="Matthäus 18,21–35 beim Bibelserver lesen">Matthäus 18,21–35</a> und <a class="bs" href="https://www.bibleserver.com/LUT/R%C3%B6mer7%2C14-25" title="Römer 7,14–25 beim Bibelserver lesen">Römer 7,14–25a</a>.</p>
-<p class="small" style="margin-top:.6rem">Mehr zum Thema Vergebung in „Bis er es findet“, Kapitel 18 „Die mich ruiniert haben“. Der Link führt zu YouTube.</p></div>
-<a class="btn dark" href="https://www.youtube.com/watch?v=VDgQU20rd24&amp;t=54s">Predigt auf YouTube ansehen</a>
-</div></div></section>
+<p class="small" style="margin-top:.8rem">Mehr zum Thema Vergebung in „Bis er es findet“, Kapitel 18 „Die mich ruiniert haben“.</p></div>
+<div class="video" id="video">
+<button type="button" class="play" id="play" aria-label="Predigt abspielen (lädt das Video von YouTube)">
+<svg viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect width="160" height="90" fill="#556B2F"/><circle cx="80" cy="45" r="30" fill="none" stroke="#FBF6EC" stroke-opacity=".12"/><circle cx="80" cy="45" r="22" fill="none" stroke="#FBF6EC" stroke-opacity=".18"/><circle cx="80" cy="45" r="15" fill="#FBF6EC"/><path d="M76 38v14l11-7z" fill="#556B2F"/></svg>
+<span>Predigt abspielen</span></button>
+<p class="small">Erst beim Klick wird das Video von YouTube geladen. Dabei gelten die <a href="datenschutz.html#youtube">Hinweise zum Datenschutz</a>. Oder direkt <a href="https://www.youtube.com/watch?v=VDgQU20rd24&amp;t=54s">auf YouTube ansehen</a>.</p>
+</div>
+</div></section>
 
 <section class="section band" id="tomas"><div class="wrap about">
 <h2>Über Tomas</h2>
@@ -130,5 +135,15 @@ Rund um die Uhr, kostenlos und anonym. In Österreich 142, in der Schweiz 143.</
 <span>© 2026 Tomas Hecker</span>
 <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="hilfe.html">Hilfe</a><a href="mailto:tomas.hecker@gott.life">Kontakt</a></nav>
 </div></footer>
+<script>
+document.getElementById('play').addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/VDgQU20rd24?start=54&autoplay=1&rel=0';
+  f.title='Predigt „Vergebung – Zeige mir deine Sicht“';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen=true;
+  this.replaceWith(f);
+});
+</script>
 </body>
 </html>
