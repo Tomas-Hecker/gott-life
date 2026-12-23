@@ -222,13 +222,14 @@ details summary{cursor:pointer;font:600 .78rem/1.6 var(--sans);letter-spacing:.0
 .text-inhalt h2{font-size:1.5rem;margin:2.2rem 0 .9rem;color:var(--rot)}
 .text-inhalt ul,.text-inhalt ol{margin:1rem 0;padding-left:1.4rem;font-size:1.2rem;line-height:1.6}
 .text-inhalt .brief{font-style:italic}
-.text-inhalt .brief em,.text-inhalt .anrede em,.gedicht .strophe em{font-style:normal}
+.text-inhalt .brief em,.text-inhalt .anrede em,.text-inhalt .strophe em{font-style:normal}
 .text-inhalt .anrede{font-style:italic;font-size:1.38rem}
 .text-inhalt .klein{font:400 .98rem/1.55 var(--sans);color:var(--muted)}
 .gedicht .text-inhalt{max-width:34rem}
-.gedicht .strophe{font-style:italic;font-size:1.25rem;line-height:1.55;hyphens:manual}
-.gedicht .strophe + .strophe,.gedicht .sprecher + .strophe{margin-top:1.1rem}
-.gedicht .strophe .l{display:block;padding-left:1.2em;text-indent:-1.2em}
+.text-inhalt .strophe{font-style:italic;font-size:1.25rem;line-height:1.55;hyphens:manual}
+.text-inhalt .strophe + .strophe{margin-top:1.1rem}
+.gedicht .sprecher + .strophe{margin-top:1.1rem}
+.text-inhalt .strophe .l{display:block;padding-left:1.2em;text-indent:-1.2em}
 .text-inhalt .sprecher{font:600 .78rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rot);margin-top:1.8rem}
 .text-inhalt .sprecher:first-child{margin-top:0}
 .text-inhalt .sprecher + .strophe{margin-top:.6rem}
